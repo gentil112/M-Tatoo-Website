@@ -7,6 +7,7 @@
   --muted-strong: #43564a;
   --placeholder: #748174;
   --gold: #8b7144;
+  --gold-ink: #fffdf7;
   --line: rgb(74 95 71 / 24%);
   --glow: rgb(100 130 90 / 8%);
   --photo-base: #e3e9df;
@@ -25,6 +26,7 @@
   --muted-strong: #c6c8bc;
   --placeholder: #858c7f;
   --gold: #b6a27d;
+  --gold-ink: #0a3522;
   --line: rgb(182 162 125 / 23%);
   --glow: rgb(138 163 112 / 14%);
   --photo-base: #0d4229;
@@ -40,9 +42,9 @@ html {
 body {
   color: var(--bone);
   background: var(--forest);
-  font-family: var(--sans);
-  font-size: 16px;
-  font-weight: 300;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -88,6 +90,49 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
+.brand-ticker {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--forest-light);
+}
+
+.brand-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: brand-ticker-scroll 32s linear infinite;
+}
+
+.brand-ticker-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  padding: 11px 26px;
+}
+
+.brand-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+.brand-ticker-item::after {
+  color: var(--gold);
+  content: "✦";
+  font-size: 12px;
+}
+
+@keyframes brand-ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .brand {
   display: inline-flex;
   width: fit-content;
@@ -126,11 +171,21 @@ textarea:focus-visible {
   letter-spacing: 0.04em;
 }
 
+.brand-name {
+  font-size: 29px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
 .brand-subtitle {
   color: var(--muted);
-  font-size: 8px;
+  font-family: var(--serif);
+  font-size: 9px;
+  font-weight: 500;
   line-height: 1.5;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 
@@ -143,7 +198,8 @@ textarea:focus-visible {
 .primary-nav a,
 .booking-link {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -160,10 +216,22 @@ textarea:focus-visible {
   align-items: center;
   gap: 13px;
   border: 1px solid var(--gold);
-  padding: 10px 15px;
-  color: var(--bone);
-  font-size: 11px;
+  padding: 11px 17px;
+  color: var(--gold-ink);
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.04em;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.booking-link:hover {
+  color: var(--gold-ink);
+  background: var(--gold);
+  box-shadow: 0 6px 20px var(--glow);
+  transform: translateY(-1px);
 }
 
 .header-actions {
@@ -183,7 +251,7 @@ textarea:focus-visible {
   padding: 6px 0;
   color: var(--muted);
   background: transparent;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   transition: color 180ms ease;
 }
@@ -225,6 +293,69 @@ textarea:focus-visible {
   padding-block: 28px 48px;
 }
 
+.interior-hero {
+  display: flex;
+  min-height: 350px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 64px 76px;
+}
+
+.interior-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(54px, 8vw, 88px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.interior-hero > p:not(.eyebrow) {
+  max-width: 520px;
+  margin: 20px 0 24px;
+  color: var(--muted);
+}
+
+.interior-content {
+  min-height: 420px;
+}
+
+.interior-description {
+  max-width: 620px;
+  margin: 20px 0 0;
+  color: var(--muted);
+}
+
+.interior-cta {
+  margin-top: 34px;
+}
+
+.artist-page-layout {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 680px);
+  gap: 34px;
+  align-items: start;
+  justify-content: center;
+}
+
+.artist-page-layout h2 {
+  margin-bottom: 24px;
+}
+
+.artist-page-layout .artist-copy + .artist-copy {
+  margin-top: 16px;
+}
+
+.process-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
 .hero-copy {
   padding-block: 42px;
 }
@@ -232,8 +363,8 @@ textarea:focus-visible {
 .eyebrow {
   margin: 0 0 22px;
   color: var(--gold);
-  font-size: 10px;
-  font-weight: 400;
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.2em;
   line-height: 1.5;
 }
@@ -245,7 +376,7 @@ textarea:focus-visible {
   margin: 0;
   font-family: var(--serif);
   font-size: clamp(58px, 8.3vw, 112px);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 0.88;
 }
@@ -265,7 +396,7 @@ textarea:focus-visible {
   max-width: 440px;
   margin: 20px 0 24px;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .button-link {
@@ -278,7 +409,8 @@ textarea:focus-visible {
   padding: 0 21px;
   color: var(--bone);
   background: transparent;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   letter-spacing: 0.04em;
   text-decoration: none;
   cursor: pointer;
@@ -391,6 +523,76 @@ textarea:focus-visible {
   padding-block: clamp(56px, 7vw, 88px);
 }
 
+.studio-values {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(40px, 6vw, 68px);
+  background:
+    radial-gradient(ellipse at 12% 50%, var(--glow), transparent 55%),
+    var(--forest-light);
+}
+
+.studio-values-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(36px, 7vw, 88px);
+  align-items: center;
+}
+
+.studio-values-intro .eyebrow {
+  margin-bottom: 14px;
+}
+
+.studio-values-intro h2 {
+  max-width: 360px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 52px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.studio-values-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.studio-values-list article {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 15px;
+  min-height: 112px;
+  border-top: 1px solid var(--gold);
+  padding-top: 14px;
+}
+
+.studio-values-list article > span {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.studio-values-list h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.studio-values-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
 .section-intro {
   display: grid;
   grid-template-columns: 1fr 0.75fr;
@@ -411,7 +613,8 @@ textarea:focus-visible {
   max-width: 480px;
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 17px;
+  font-weight: 400;
 }
 
 .style-gallery {
@@ -476,7 +679,7 @@ textarea:focus-visible {
   font-family: var(--serif);
   font-size: 24px;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.15;
 }
 
@@ -549,7 +752,9 @@ textarea:focus-visible {
 }
 
 .booking-section {
-  background: var(--forest-light);
+  background:
+    radial-gradient(ellipse at 10% 12%, var(--glow), transparent 50%),
+    var(--forest-light);
 }
 
 .booking-grid {
@@ -559,17 +764,50 @@ textarea:focus-visible {
 }
 
 .booking-copy .eyebrow {
-  margin-bottom: 19px;
+  margin-bottom: 14px;
 }
 
 .booking-copy > p:not(.eyebrow) {
   margin-top: 24px;
 }
 
+.booking-guide-list {
+  display: grid;
+  gap: 14px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-guide-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.booking-guide-list span {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.booking-guide-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 .booking-form {
   display: grid;
   align-content: start;
   gap: 26px;
+  border: 1px solid var(--line);
+  padding: clamp(22px, 4vw, 36px);
+  background: var(--forest);
+  box-shadow: 0 16px 48px var(--glow);
 }
 
 .form-row {
@@ -582,7 +820,7 @@ textarea:focus-visible {
   display: grid;
   gap: 7px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .booking-form input,
@@ -595,7 +833,7 @@ textarea:focus-visible {
   padding: 10px 0;
   color: var(--bone);
   background: transparent;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .booking-form input::placeholder,
@@ -626,6 +864,16 @@ textarea:focus-visible {
 
 .form-submit {
   justify-self: start;
+  border-color: var(--gold);
+  color: var(--gold-ink);
+  background: var(--gold);
+  font-weight: 600;
+}
+
+.form-submit:hover,
+.form-submit:hover span {
+  color: var(--gold-ink);
+  background: var(--gold);
 }
 
 .form-submit:disabled {
@@ -636,13 +884,13 @@ textarea:focus-visible {
 .form-error {
   margin: -16px 0 0;
   color: #a13d32;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .form-disclaimer {
   margin: -16px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .form-success {
@@ -658,7 +906,7 @@ textarea:focus-visible {
 .form-success p {
   margin: 10px 0 22px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .text-button {
@@ -753,7 +1001,16 @@ textarea:focus-visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: var(--bone);
+    margin-top: 8px;
+    border: 0;
+    padding: 13px 15px;
+    color: var(--gold-ink);
+    background: var(--gold);
+    font-weight: 600;
+  }
+
+  .primary-nav .mobile-booking span {
+    color: var(--gold-ink);
   }
 
   .primary-nav .mobile-admin {
@@ -829,6 +1086,25 @@ textarea:focus-visible {
     gap: 28px;
   }
 
+  .studio-values-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .studio-values-intro h2 {
+    max-width: 500px;
+  }
+
+  .interior-hero {
+    min-height: 300px;
+    padding-block: 56px;
+  }
+
+  .artist-page-layout {
+    grid-template-columns: 74px 1fr;
+    gap: 24px;
+  }
+
   .style-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
@@ -848,12 +1124,38 @@ textarea:focus-visible {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .brand-ticker-track {
+    animation: none;
+  }
+
+  .brand-ticker-group:last-child {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
   .hero h1 {
     font-size: clamp(55px, 14vw, 76px);
   }
 
   .artist-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .studio-values-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .studio-values-list article {
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .artist-page-layout {
     grid-template-columns: 1fr;
     gap: 20px;
   }

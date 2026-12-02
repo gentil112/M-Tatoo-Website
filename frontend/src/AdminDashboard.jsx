@@ -225,7 +225,7 @@ function AdminDashboard() {
     const url = URL.createObjectURL(file)
     const link = document.createElement('a')
     link.href = url
-    link.download = `moise-bookings-page-${page}.csv`
+    link.download = `m-tatoo-access-bookings-page-${page}.csv`
     link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
@@ -245,7 +245,7 @@ function AdminDashboard() {
         <section className="admin-dashboard" aria-labelledby="admin-title">
             <aside className="admin-sidebar">
               <a className="admin-brand" href="/">
-                Moise <span>Tattoo studio</span>
+                M Tatoo <span>Access</span>
               </a>
               <div className="admin-sidebar-section">
                 <p>Workspace</p>

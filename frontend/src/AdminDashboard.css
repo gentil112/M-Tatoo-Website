@@ -24,17 +24,20 @@
   display: grid;
   color: var(--dash-ink);
   font-family: var(--serif);
-  font-size: 25px;
-  line-height: 1;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 0.9;
   text-decoration: none;
 }
 
 .admin-brand span {
   margin-top: 6px;
   color: var(--dash-muted);
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: 9px;
-  letter-spacing: 0.18em;
+  font-style: normal;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 
