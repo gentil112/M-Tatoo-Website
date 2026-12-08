@@ -231,7 +231,7 @@ function App() {
     localStorage.setItem("moise-theme", theme);
     document
       .querySelector('meta[name="theme-color"]')
-      .setAttribute("content", theme === "light" ? "#e8eee0" : "#0a3522");
+      .setAttribute("content", theme === "light" ? "#e8eee0" : "#020d08");
   }, [theme]);
 
   useEffect(() => {
@@ -511,6 +511,21 @@ function App() {
             </div>
           </section>
 
+          <section
+            className="home-booking-promo"
+            aria-labelledby="home-booking-title"
+          >
+            <div className="wrap">
+              <div className="booking-promo-card">
+                <h2 id="home-booking-title">Start with your idea.</h2>
+                <p>Let’s talk through what you have in mind.</p>
+                <a className="promo-booking" href="/booking">
+                  Book a consultation <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
         </>
       ) : page === "styles" ? (
         <section className="content-section interior-content">
@@ -713,13 +728,6 @@ function App() {
               ))}
             </nav>
 
-            <div className="footer-cta">
-              <h2>Start with your idea.</h2>
-              <p>Let’s talk through what you have in mind.</p>
-              <a className="footer-booking" href="/booking">
-                Book a consultation <span aria-hidden="true">↗</span>
-              </a>
-            </div>
           </div>
 
           <div className="footer-bottom">

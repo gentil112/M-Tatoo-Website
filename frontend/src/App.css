@@ -8,6 +8,7 @@
   --placeholder: #748174;
   --gold: #70591f;
   --gold-ink: #fffdf7;
+  --promo-card-bg: #f0e2bd;
   --line: rgb(74 95 71 / 24%);
   --glow: rgb(100 130 90 / 8%);
   --photo-base: #e3e9df;
@@ -18,19 +19,20 @@
 }
 
 :root[data-theme="dark"] {
-  --forest: #0a3522;
-  --forest-light: #073b25;
-  --oxblood: #073b25;
+  --forest: #020d08;
+  --forest-light: #04160d;
+  --oxblood: #051a0f;
   --bone: #e8e4d9;
   --muted: #a9ada2;
   --muted-strong: #c6c8bc;
   --placeholder: #858c7f;
   --gold: #b6a27d;
-  --gold-ink: #0a3522;
+  --gold-ink: #020d08;
+  --promo-card-bg: #0d2b1c;
   --line: rgb(182 162 125 / 23%);
   --glow: rgb(138 163 112 / 14%);
-  --photo-base: #0d4229;
-  --photo-highlight: #155136;
+  --photo-base: #061b10;
+  --photo-highlight: #092518;
   color-scheme: dark;
 }
 
@@ -152,9 +154,10 @@ textarea:focus-visible {
   filter: brightness(1.12) contrast(0.9);
 }
 
-:root[data-theme="dark"] .brand-mark {
+:root[data-theme="dark"] .brand-mark,
+:root[data-theme="dark"] .footer-brand img {
   border-color: rgb(182 162 125 / 45%);
-  background: #0a3522;
+  background: #020d08;
   filter: none;
 }
 
@@ -999,7 +1002,7 @@ textarea:focus-visible {
 
 .footer-main {
   display: grid;
-  grid-template-columns: 1.4fr 0.7fr 1fr;
+  grid-template-columns: 1.4fr 0.7fr;
   gap: clamp(32px, 7vw, 90px);
   padding-bottom: 48px;
 }
@@ -1024,21 +1027,44 @@ textarea:focus-visible {
 }
 
 .footer-about p,
-.footer-cta p {
+.booking-promo-card p {
   max-width: 290px;
   margin: 14px 0 0;
   color: var(--muted);
 }
 
-.footer-links,
-.footer-cta {
+.footer-links {
   display: flex;
   align-items: flex-start;
   flex-direction: column;
 }
 
+.home-booking-promo {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(52px, 7vw, 88px);
+}
+
+.booking-promo-card {
+  display: flex;
+  width: min(100%, 620px);
+  min-height: 220px;
+  align-items: flex-start;
+  flex-direction: column;
+  margin-inline: auto;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: clamp(24px, 3vw, 36px);
+  background:
+    radial-gradient(ellipse at 100% 0, var(--glow), transparent 52%),
+    var(--promo-card-bg);
+  box-shadow: 0 16px 38px rgb(20 30 20 / 14%);
+}
+
 .footer-links h2,
-.footer-cta h2 {
+.booking-promo-card h2 {
   margin: 0 0 14px;
   color: var(--bone);
   font-family: var(--sans);
@@ -1052,27 +1078,61 @@ textarea:focus-visible {
   padding-block: 3px;
 }
 
-.footer-cta h2 {
+.booking-promo-card h2 {
   margin-bottom: 0;
-  font-family: var(--sans);
-  font-size: 24px;
+  padding-right: 22px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-style: italic;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
 }
 
-.footer-cta p {
-  margin-top: 4px;
+.booking-promo-card::before {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  color: var(--gold);
+  font-size: 17px;
+  content: "✦";
 }
 
-.footer-booking {
+.booking-promo-card::after {
+  position: absolute;
+  z-index: -1;
+  right: -42px;
+  bottom: -52px;
+  width: 132px;
+  height: 132px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.booking-promo-card p {
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.promo-booking {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   margin-top: 17px;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 4px;
-  color: var(--bone) !important;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 10px 15px;
+  color: var(--gold-ink) !important;
+  background: var(--gold);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease;
+}
+
+.promo-booking:hover {
+  transform: translateY(-2px);
 }
 
 .footer-bottom {
@@ -1276,6 +1336,11 @@ textarea:focus-visible {
   .process-list {
     grid-template-columns: 1fr 1fr;
   }
+
+  .footer-main {
+    grid-template-columns: 1.4fr 0.7fr;
+    gap: 30px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1363,12 +1428,8 @@ textarea:focus-visible {
   }
 
   .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
-  }
-
-  .footer-about {
-    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .footer-bottom {
