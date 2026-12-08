@@ -3,7 +3,7 @@
 :root {
   font-family: "Hanken Grotesk", "Segoe UI", sans-serif;
   color: var(--bone, #26382c);
-  background: var(--forest, #f3f2ea);
+  background: var(--forest, #e8eee0);
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;

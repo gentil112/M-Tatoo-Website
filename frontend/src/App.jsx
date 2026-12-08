@@ -25,7 +25,7 @@ const heroSlides = [
 ];
 
 const navigation = [
-  { label: "Styles", href: "/styles" },
+  { label: "Tattoo ideas", href: "/styles" },
   { label: "The artist", href: "/artist" },
   { label: "Process", href: "/process" },
 ];
@@ -37,12 +37,85 @@ const tickerPhrases = [
   "WORN FOR LIFE",
 ];
 
+const currentYear = new Date().getFullYear();
+
 const styles = [
   { name: "Fine line", image: fineLineImage },
   { name: "Blackwork", image: blackworkImage },
   { name: "Botanical", image: botanicalImage },
   { name: "Custom work", image: customWorkImage },
 ];
+
+const tattooIdeaNames = [
+  "Spartan Helmet",
+  "Dragon and Roses",
+  "African Queen",
+  "Comedy and Tragedy",
+  "Ornate Sword",
+  "Calvary Cross",
+  "Floral Eye",
+  "Songbird",
+  "Kokopelli Dancer",
+  "Exodus 14",
+  "Doves of Peace",
+  "Cubist Gentleman",
+  "Smiling Gentleman",
+  "Double Face Mask",
+  "Guide Me",
+  "Botanical Leaves",
+  "Lion of Strength",
+  "Moonlit Woman",
+  "Dove in Flight",
+  "Classic Rose",
+  "Dove and Rose",
+  "Peaceful Dove",
+  "Christ Is My Savior",
+  "Butterfly Trail",
+  "Christ with Cross",
+  "Crown of Thorns",
+  "Christ in Prayer",
+  "Jesus Portrait",
+  "Cherub Column",
+  "Christ the Redeemer",
+  "Wolf Under Moon",
+  "Eagle in Flight",
+  "Prayerful Hands",
+  "Rose Stem",
+  "Virgin Mary",
+  "Christ with Rosary",
+  "Sacred Heart Cross",
+  "Compass Rose",
+  "Nautical Compass",
+  "Compass Arrow",
+  "Compass and Anchor",
+  "Eagle Head",
+  "Weeping Madonna",
+  "Smoking Portrait",
+  "Rose Veil",
+  "Feathered Queen",
+  "Bearded God",
+  "Eagle Feather",
+  "Holding Hands",
+  "Cross and Christ",
+  "Jesus Script Cross",
+  "Strength Cross",
+  "Strength and Cross",
+  "Blessed Cross",
+  "Spartan Helmet",
+  "Hope and Wings",
+];
+
+const tattooIdeaImages = Object.entries(
+  import.meta.glob("./assets/tattoo-ideas/*.jpg", {
+    eager: true,
+    import: "default",
+    query: "?url",
+  }),
+)
+  .sort(([first], [second]) =>
+    first.localeCompare(second, undefined, { numeric: true }),
+  )
+  .map(([, image], index) => ({ image, name: tattooIdeaNames[index] }));
 
 const processSteps = [
   {
@@ -158,13 +231,13 @@ function App() {
     localStorage.setItem("moise-theme", theme);
     document
       .querySelector('meta[name="theme-color"]')
-      .setAttribute("content", theme === "light" ? "#f3f2ea" : "#0a3522");
+      .setAttribute("content", theme === "light" ? "#e8eee0" : "#0a3522");
   }, [theme]);
 
   useEffect(() => {
     const titles = {
       home: "M Tatoo Access",
-      styles: "Tattoo Styles | M Tatoo Access",
+      styles: "Tattoo Ideas | M Tatoo Access",
       artist: "The Artist | M Tatoo Access",
       process: "Our Process | M Tatoo Access",
       booking: "Book a Consultation | M Tatoo Access",
@@ -338,7 +411,7 @@ function App() {
               <HeroSlider />
             </section>
           )}
-          {!isHome && (
+          {!isHome && page !== "styles" && (
             <section className="interior-hero">
               <p className="eyebrow">M TATOO ACCESS · MADE PERSONAL</p>
               <h1>
@@ -442,24 +515,25 @@ function App() {
       ) : page === "styles" ? (
         <section className="content-section interior-content">
           <div className="wrap">
-            <div className="section-intro">
-              <h2>Made personal.</h2>
-              <p>
-                These styles are a starting point. Each design is created around
-                your idea, placement, and the way you want to wear it.
-              </p>
+            <div className="tattoo-ideas-heading">
+              <h1>Tattoo ideas</h1>
+              <p>Browse inspiration for your own custom design.</p>
             </div>
-            <div className="style-gallery">
-              {styles.map((style) => (
-                <article className="style-card" key={style.name}>
-                  <div className="style-photo">
+            <div className="tattoo-idea-grid">
+              {tattooIdeaImages.map(({ image, name }, index) => (
+                <figure className="tattoo-idea-card" key={image}>
+                  <div className="tattoo-idea-photo">
                     <img
-                      src={style.image}
-                      alt={`${style.name} tattoo style example`}
+                      src={image}
+                      alt={`${name} tattoo design`}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
-                  <h3>{style.name}</h3>
-                </article>
+                  <figcaption>
+                    Idea {String(index + 1).padStart(2, "0")} · {name}
+                  </figcaption>
+                </figure>
               ))}
             </div>
             <a className="button-link interior-cta" href="/booking">
@@ -620,12 +694,39 @@ function App() {
       )}
 
       <footer className="site-footer">
-        <div className="wrap footer-inner">
-          <a className="footer-brand" href="/">
-            M Tatoo Access
-          </a>
-          <span>Custom tattoos, made personal.</span>
-          <a href="#top">Back to top ↑</a>
+        <div className="wrap">
+          <div className="footer-main">
+            <div className="footer-about">
+              <a className="footer-brand" href="/" aria-label="M Tatoo Access home">
+                <img src={studioLogo} alt="" aria-hidden="true" />
+                <span>M Tatoo Access</span>
+              </a>
+              <p>Thoughtful custom tattoos, designed around you.</p>
+            </div>
+
+            <nav className="footer-links" aria-label="Explore">
+              <h2>Explore</h2>
+              {navigation.map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="footer-cta">
+              <h2>Start with your idea.</h2>
+              <p>Let’s talk through what you have in mind.</p>
+              <a className="footer-booking" href="/booking">
+                Book a consultation <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <span>© {currentYear} M Tatoo Access</span>
+            <span>Custom tattoos, made personal.</span>
+            <a href="#top">Back to top ↑</a>
+          </div>
         </div>
       </footer>
     </>
