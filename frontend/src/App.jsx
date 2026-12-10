@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import portraitOne from "./assets/seyi-ariyo-ShX35xx2FhA-unsplash.jpg";
 import portraitTwo from "./assets/seyi-ariyo-mRnpCiQfWPY-unsplash.jpg";
@@ -55,7 +55,6 @@ const tattooIdeaNames = [
   "Calvary Cross",
   "Floral Eye",
   "Songbird",
-  "Kokopelli Dancer",
   "Exodus 14",
   "Doves of Peace",
   "Cubist Gentleman",
@@ -63,7 +62,6 @@ const tattooIdeaNames = [
   "Double Face Mask",
   "Guide Me",
   "Botanical Leaves",
-  "Lion of Strength",
   "Moonlit Woman",
   "Dove in Flight",
   "Classic Rose",
@@ -225,6 +223,18 @@ function App() {
   const [firstName, setFirstName] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [selectedIdea, setSelectedIdea] = useState(null);
+  const lightboxRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+    if (!selectedIdea || !dialog) return;
+
+    dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, [selectedIdea]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -537,14 +547,19 @@ function App() {
             <div className="tattoo-idea-grid">
               {tattooIdeaImages.map(({ image, name }, index) => (
                 <figure className="tattoo-idea-card" key={image}>
-                  <div className="tattoo-idea-photo">
+                  <button
+                    className="tattoo-idea-photo"
+                    type="button"
+                    aria-label={`View full-size image: ${name} tattoo design`}
+                    onClick={() => setSelectedIdea({ image, name })}
+                  >
                     <img
                       src={image}
                       alt={`${name} tattoo design`}
                       loading="lazy"
                       decoding="async"
                     />
-                  </div>
+                  </button>
                   <figcaption>
                     Idea {String(index + 1).padStart(2, "0")} · {name}
                   </figcaption>
@@ -737,6 +752,36 @@ function App() {
           </div>
         </div>
       </footer>
+      <dialog
+        className="tattoo-lightbox"
+        ref={lightboxRef}
+        aria-label={selectedIdea?.name || "Full-size tattoo idea"}
+        onClose={() => setSelectedIdea(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            lightboxRef.current?.close();
+          }
+        }}
+      >
+        {selectedIdea && (
+          <>
+            <button
+              className="tattoo-lightbox-close"
+              type="button"
+              aria-label="Close full-size image"
+              onClick={() => lightboxRef.current?.close()}
+            >
+              &times;
+            </button>
+            <img
+              className="tattoo-lightbox-image"
+              src={selectedIdea.image}
+              alt={`${selectedIdea.name} tattoo design`}
+            />
+            <p>{selectedIdea.name}</p>
+          </>
+        )}
+      </dialog>
     </>
   );
 }

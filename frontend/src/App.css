@@ -729,6 +729,8 @@ textarea:focus-visible {
   overflow: hidden;
   border: 1px solid var(--line);
   background: #fff;
+  padding: 0;
+  cursor: zoom-in;
 }
 
 .tattoo-idea-photo img {
@@ -738,8 +740,63 @@ textarea:focus-visible {
   transition: transform 500ms ease;
 }
 
-.tattoo-idea-card:hover .tattoo-idea-photo img {
+.tattoo-idea-photo:hover img {
   transform: scale(1.035);
+}
+
+.tattoo-idea-photo:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+.tattoo-lightbox {
+  position: fixed;
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 48px 20px 18px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tattoo-lightbox::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+
+.tattoo-lightbox-image {
+  display: block;
+  width: 100%;
+  max-height: calc(94dvh - 100px);
+  object-fit: contain;
+}
+
+.tattoo-lightbox p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tattoo-lightbox-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .tattoo-idea-card figcaption {
