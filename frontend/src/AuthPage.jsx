@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import './AdminLogin.css'
-import studioLogo from './assets/M Tatoo Access Emblem.webp'
 
 function AuthPage({ registering = false }) {
   const isRegistering = registering
@@ -59,10 +58,10 @@ function AuthPage({ registering = false }) {
         <a className="admin-login-back" href="/">Back to the studio</a>
 
         <section className="admin-login-card" aria-labelledby="admin-login-title">
-          <a className="admin-login-brand" href="/" aria-label="M Tatoo Access home">
-            <img src={studioLogo} alt="" />
+          <a className="admin-login-brand" href="/" aria-label="Tattoo Access home">
+            <img src="/tattoo-access-emblem.webp" alt="" aria-hidden="true" />
             <span>
-              <strong>M Tatoo</strong>
+              <strong>Tattoo</strong>
               <small>Access</small>
             </span>
           </a>
@@ -73,7 +72,7 @@ function AuthPage({ registering = false }) {
           </h1>
           <p className="admin-login-intro">
             {isRegistering
-              ? 'Create a customer account for your M Tatoo Access profile.'
+              ? 'Create a customer account for your Tattoo Access profile.'
               : 'Sign in to your account. Admin accounts will open the dashboard.'}
           </p>
           {isRegistering && (

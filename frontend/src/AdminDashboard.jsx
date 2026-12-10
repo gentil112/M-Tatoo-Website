@@ -245,7 +245,7 @@ function AdminDashboard() {
         <section className="admin-dashboard" aria-labelledby="admin-title">
             <aside className="admin-sidebar">
               <a className="admin-brand" href="/">
-                M Tatoo <span>Access</span>
+                Tattoo <span>Access</span>
               </a>
               <div className="admin-sidebar-section">
                 <p>Workspace</p>

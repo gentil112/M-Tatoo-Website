@@ -151,14 +151,11 @@ textarea:focus-visible {
   border: 1px solid rgb(139 113 68 / 38%);
   border-radius: 50%;
   background: #e8eee0;
-  filter: brightness(1.12) contrast(0.9);
 }
 
-:root[data-theme="dark"] .brand-mark,
-:root[data-theme="dark"] .footer-brand img {
+:root[data-theme="dark"] .brand-mark {
   border-color: rgb(182 162 125 / 45%);
   background: #020d08;
-  filter: none;
 }
 
 .brand-type {

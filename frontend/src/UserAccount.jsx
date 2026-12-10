@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import './AdminLogin.css'
-import studioLogo from './assets/M Tatoo Access Emblem.webp'
 
 async function getResponseData(response) {
   const contentType = response.headers.get('content-type') || ''
@@ -79,10 +78,10 @@ function UserAccount() {
         <a className="admin-login-back" href="/">Back to the studio</a>
 
         <section className="admin-login-card" aria-labelledby="user-account-title">
-          <a className="admin-login-brand" href="/" aria-label="M Tatoo Access home">
-            <img src={studioLogo} alt="" />
+          <a className="admin-login-brand" href="/" aria-label="Tattoo Access home">
+            <img src="/tattoo-access-emblem.webp" alt="" aria-hidden="true" />
             <span>
-              <strong>M Tatoo</strong>
+              <strong>Tattoo</strong>
               <small>Access</small>
             </span>
           </a>

@@ -7,7 +7,8 @@ import fineLineImage from "./assets/download (3).jpg";
 import blackworkImage from "./assets/download (2).jpg";
 import botanicalImage from "./assets/Floral Tattoo.jpg";
 import customWorkImage from "./assets/seyi-ariyo-ovo6J5KJbg0-unsplash.jpg";
-import studioLogo from "./assets/M Tatoo Access Emblem.webp";
+
+const studioLogo = "/tattoo-access-emblem.webp";
 
 const heroSlides = [
   {
@@ -246,11 +247,11 @@ function App() {
 
   useEffect(() => {
     const titles = {
-      home: "M Tatoo Access",
-      styles: "Tattoo Ideas | M Tatoo Access",
-      artist: "The Artist | M Tatoo Access",
-      process: "Our Process | M Tatoo Access",
-      booking: "Book a Consultation | M Tatoo Access",
+      home: "Tattoo Access",
+      styles: "Tattoo Ideas | Tattoo Access",
+      artist: "The Artist | Tattoo Access",
+      process: "Our Process | Tattoo Access",
+      booking: "Book a Consultation | Tattoo Access",
     };
     document.title = titles[page];
   }, [page]);
@@ -295,7 +296,7 @@ function App() {
     <>
       <div className="page-wrap" id="top">
         <header className="site-header">
-          <a className="brand" href="/" aria-label="M Tatoo Access home">
+          <a className="brand" href="/" aria-label="Tattoo Access home">
             <img
               className="brand-mark"
               src={studioLogo}
@@ -303,7 +304,7 @@ function App() {
               aria-hidden="true"
             />
             <span className="brand-type">
-              <span className="brand-name">M Tatoo</span>
+              <span className="brand-name">Tattoo</span>
               <span className="brand-subtitle">Access</span>
             </span>
           </a>
@@ -406,7 +407,7 @@ function App() {
           {isHome && (
             <section className="hero" aria-labelledby="hero-title">
               <div className="hero-copy">
-                <p className="eyebrow">M TATOO ACCESS · MADE PERSONAL</p>
+                <p className="eyebrow">TATTOO ACCESS · MADE PERSONAL</p>
                 <h1 id="hero-title">
                   Drawn with care.
                   <span>Worn for life.</span>
@@ -423,7 +424,7 @@ function App() {
           )}
           {!isHome && page !== "styles" && (
             <section className="interior-hero">
-              <p className="eyebrow">M TATOO ACCESS · MADE PERSONAL</p>
+              <p className="eyebrow">TATTOO ACCESS · MADE PERSONAL</p>
               <h1>
                 {page === "styles"
                   ? "Find your style."
@@ -516,7 +517,7 @@ function App() {
                 <h2>One of a kind.</h2>
               </div>
               <p className="artist-copy">
-                Custom tattoos by M Tatoo Access, made with care and intention.
+                Custom tattoos by Tattoo Access, made with care and intention.
               </p>
             </div>
           </section>
@@ -581,7 +582,7 @@ function App() {
               <p className="eyebrow">THE ARTIST</p>
               <h2>One of a kind.</h2>
               <p className="artist-copy">
-                M Tatoo Access is built around thoughtful custom work. Every
+                Tattoo Access is built around thoughtful custom work. Every
                 consultation is a chance to understand your idea, your story,
                 and what will make the finished tattoo feel like yours.
               </p>
@@ -727,9 +728,9 @@ function App() {
         <div className="wrap">
           <div className="footer-main">
             <div className="footer-about">
-              <a className="footer-brand" href="/" aria-label="M Tatoo Access home">
+              <a className="footer-brand" href="/" aria-label="Tattoo Access home">
                 <img src={studioLogo} alt="" aria-hidden="true" />
-                <span>M Tatoo Access</span>
+                <span>Tattoo Access</span>
               </a>
               <p>Thoughtful custom tattoos, designed around you.</p>
             </div>
@@ -746,7 +747,7 @@ function App() {
           </div>
 
           <div className="footer-bottom">
-            <span>© {currentYear} M Tatoo Access</span>
+            <span>© {currentYear} Tattoo Access</span>
             <span>Custom tattoos, made personal.</span>
             <a href="#top">Back to top ↑</a>
           </div>
